@@ -1,0 +1,32 @@
+JARVIS WakeNet9s Model Files
+
+This directory contains the wake word model resources for JARVIS.
+
+Target Model
+
+- Model family: Espressif WakeNet9s
+- Model name: "wn9s_hiesp"
+- Wake phrase: "Hi ESP"
+- Target hardware: ESP32-C3 Super Mini
+
+Required Model Resources
+
+The integration requires the following resources:
+
+- "wn9_data"
+- "wn9_index"
+
+These must come from a compatible and legitimate Espressif ESP-SR model package.
+
+Important Compatibility Notes
+
+- Verify ESP32-C3 compatibility before integration.
+- Do not use model files from an incompatible ESP-SR version.
+- Do not create fake or empty model binaries.
+- Verify the model format and required dependencies before firmware integration.
+
+Integration Status
+
+Model integration is pending.
+
+The model resources will be added after verifying their compatibility with the target ESP32-C3 environment.
