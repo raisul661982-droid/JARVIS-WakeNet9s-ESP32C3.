@@ -30,12 +30,21 @@ Planned Examples
 - I2S audio output
 - Speaker verification
 
+5. Touch Sensor Test
+
+- TTP223 touch sensor initialization
+- Touch input detection
+- Touch-based robot eye expressions
+- Touch interaction testing
+
 Hardware Target
 
 - ESP32-C3 Super Mini
-- INMP441
-- SSD1306 OLED
-- MAX98357A
+- INMP441 I2S Microphone
+- SSD1306 OLED 128x64
+- MAX98357A I2S Amplifier
+- Speaker
+- TTP223 Touch Sensor
 
 Compatibility
 
