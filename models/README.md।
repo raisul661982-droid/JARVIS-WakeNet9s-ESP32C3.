@@ -1,32 +1,87 @@
-JARVIS WakeNet9s Model Files
+# JARVIS WakeNet9s Model Files
 
 This directory contains the wake word model resources for JARVIS.
 
-Target Model
+## Target Model
 
 - Model family: Espressif WakeNet9s
-- Model name: "wn9s_hiesp"
-- Wake phrase: "Hi ESP"
+- Model name: `wn9s_hiesp`
+- Wake phrase: `Hi ESP`
 - Target hardware: ESP32-C3 Super Mini
 
-Required Model Resources
+## Required Model Resources
 
 The integration requires the following resources:
 
-- "wn9_data"
-- "wn9_index"
+- `wn9_data`
+- `wn9_index`
 
 These must come from a compatible and legitimate Espressif ESP-SR model package.
 
-Important Compatibility Notes
+## Hardware Support
+
+The JARVIS project uses the following hardware:
+
+- ESP32-C3 Super Mini
+- INMP441 I2S Microphone
+- MAX98357A I2S Amplifier
+- 4Ω 3W Speaker
+- SSD1306 OLED 128x64
+- MPU6050 Accelerometer and Gyroscope
+- TTP223 Capacitive Touch Sensor
+
+### Shared I2C Bus
+
+The SSD1306 OLED and MPU6050 share the same I2C bus.
+
+| Signal | ESP32-C3 GPIO |
+|---|---|
+| SDA | GPIO0 |
+| SCL | GPIO3 |
+| VCC | 3.3V |
+| GND | GND |
+
+Typical I2C addresses:
+
+- OLED: `0x3C`
+- MPU6050: `0x68`
+- MPU6050 alternative: `0x69` (AD0 dependent)
+
+### TTP223 Touch Sensor
+
+| TTP223 Pin | Connection |
+|---|---|
+| VCC | 3.3V |
+| GND | GND |
+| OUT | GPIO10 |
+
+## Important Compatibility Notes
 
 - Verify ESP32-C3 compatibility before integration.
 - Do not use model files from an incompatible ESP-SR version.
 - Do not create fake or empty model binaries.
 - Verify the model format and required dependencies before firmware integration.
+- Confirm that the selected WakeNet model supports the intended hardware and framework.
 
-Integration Status
+## Integration Requirements
+
+1. Obtain the genuine Espressif ESP-SR model resources.
+2. Verify the `wn9s_hiesp` model.
+3. Confirm ESP32-C3 compatibility.
+4. Check the required audio input format.
+5. Integrate the model into the firmware.
+6. Test offline wake word detection.
+
+## Integration Status
 
 Model integration is pending.
 
 The model resources will be added after verifying their compatibility with the target ESP32-C3 environment.
+
+## Important Notes
+
+- Wake word detection is intended to work offline.
+- Model files must remain genuine and unmodified.
+- OLED and MPU6050 use a shared I2C bus.
+- TTP223 provides touch input for JARVIS interaction.
+- All hardware must be tested before final firmware integration.
