@@ -1,73 +1,93 @@
-JARVIS – ESP32-C3 WakeNet9s
+# JARVIS – WakeNet9s Model Documentation
 
-An offline-first wake word detection project for the ESP32-C3 Super Mini using Espressif ESP-SR WakeNet9s.
+## Overview
 
-Project Overview
+This directory contains documentation for the offline wake word detection models used in the JARVIS ESP32-C3 project.
 
-JARVIS is a voice-activated AI assistant project designed for the ESP32-C3 Super Mini.
+Target wake phrase: **Hi ESP**
 
-The main goal is to detect a wake word locally on the device without requiring an internet connection.
+## Wake Word Engine
 
-Target wake phrase: Hi ESP
+- Framework: Espressif ESP-SR
+- Detection engine: WakeNet9s
+- Target model: `wn9s_hiesp`
+- Model data file: `wn9_data`
+- Model index file: `wn9_index`
 
-Hardware
+## Target Hardware
 
 - ESP32-C3 Super Mini
 - INMP441 I2S Microphone
-- SSD1306 128x64 OLED Display
-- MAX98357A I2S Audio Amplifier
+
+## Model Requirements
+
+The actual WakeNet model files must come from a legitimate Espressif ESP-SR model package.
+
+Required model components:
+
+- `wn9_data`
+- `wn9_index`
+
+Placeholder files are not valid working models.
+
+## Model Integration
+
+1. Obtain the correct ESP-SR model package.
+2. Verify the target model name.
+3. Check model data and index files.
+4. Prepare model access for ESP32-C3 firmware.
+5. Test offline wake word detection.
+
+## Audio Input
+
+The INMP441 microphone provides digital audio input through the ESP32-C3 I2S interface.
+
+Audio configuration and GPIO assignments will be documented in the firmware and hardware documentation.
+
+## Hardware Support
+
+- SSD1306 OLED display
+- MPU6050 accelerometer and gyroscope
+- TTP223 capacitive touch sensor
+- MAX98357A I2S audio amplifier
 - Speaker
 
-Wake Word Engine
+### Shared I2C Bus
 
-- Espressif ESP-SR
-- WakeNet9s
-- Target model: "wn9s_hiesp"
-- WakeNet model data: "wn9_data"
-- WakeNet model index: "wn9_index"
+The SSD1306 OLED and MPU6050 share the same I2C bus.
 
-Main Features
+| I2C Signal | ESP32-C3 GPIO |
+|---|---|
+| SDA | GPIO0 |
+| SCL | GPIO3 |
 
-- Offline wake word detection
-- Local microphone audio capture
-- ESP32-C3 compatibility
-- OLED robot face interface
-- Online AI assistant integration (planned)
-- Bengali and English voice interaction (planned)
+Typical I2C addresses:
 
-Development Environment
+- OLED: `0x3C`
+- MPU6050: `0x68` (or `0x69` depending on AD0)
 
-- Arduino IDE / ArduinoDroid
-- ESP32 Arduino Core 2.x compatibility target
-- ESP32-C3 Super Mini
+### TTP223 Touch Sensor
 
-The project will avoid dependencies requiring ESP-IDF 6.x.
+| TTP223 Pin | ESP32-C3 GPIO |
+|---|---|
+| VCC | 3.3V |
+| GND | GND |
+| OUT | GPIO10 |
 
-Project Structure
+These peripherals are separate from the WakeNet model files and do not replace microphone-based wake word detection.
 
-JARVIS-WakeNet9s-ESP32C3/
-├── README.md
-├── firmware/
-│   └── JARVIS/
-├── models/
-│   └── README.md
-├── docs/
-│   └── README.md
-└── examples/
-    └── README.md
+## Important Notes
 
-Development Status
+- WakeNet9s model compatibility must be verified for ESP32-C3.
+- Model files must be genuine and complete.
+- Model names must match the firmware configuration.
+- Placeholder models are not functional wake word models.
+- Offline detection must work without an internet connection.
 
-This project is under development.
+## Development Status
 
-WakeNet9s model integration, microphone input, firmware compatibility, and hardware testing will be implemented and verified step by step.
+WakeNet9s model integration and offline wake word testing are under development.
 
-Important Notes
+## License and Model Sources
 
-- The actual WakeNet model files must come from a legitimate Espressif model package.
-- Placeholder model files will not be treated as working models.
-- Hardware pin assignments must be verified before final firmware integration.
-
-License
-
-To be determined.
+Model licensing and redistribution requirements must follow the original Espressif ESP-SR package terms.
